@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google URL Extractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <h1>Google URL Extractor</h1>
+
+    <div class="controls">
+      <button id="recordBtn">Record (add this page)</button>
+      <button id="extractBtn">Extract this page only</button>
+      <button id="clearListBtn">Clear list</button>
+    </div>
+
+    <div class="options">
+      <label>
+        <input type="checkbox" id="autoRecord" checked>
+        Auto-record on Google result pages
+      </label>
+      <label>
+        <input type="checkbox" id="onlyMyshopify">
+        Only myshopify.com domains
+      </label>
+      <label>
+        <input type="checkbox" id="onlyVisible">
+        Only visible results
+      </label>
+      <label>
+        <input type="checkbox" id="onlyOrganic">
+        Only organic results (skip ads)
+      </label>
+    </div>
+
+    <div class="stats">
+      <span id="countLabel">Total URLs: 0</span>
+      <span id="hostSummary"></span>
+    </div>
+
+    <textarea
+      id="resultTextarea"
+      rows="10"
+      spellcheck="false"
+      placeholder="Record from page 1, 2, 3… to build one big list. Domains appear here."
+    ></textarea>
+
+    <div class="actions">
+      <button id="copyBtn">Copy</button>
+      <button id="downloadBtn">Download TXT</button>
+      <button id="normalizeBtn">Normalize / De-duplicate</button>
+    </div>
+
+    <div id="status" aria-live="polite"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

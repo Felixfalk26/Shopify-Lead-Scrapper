@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Google Result URL Extractor",
+  "version": "1.0.0",
+  "description": "Extracts organic result URLs from the current Google search results page as plain text.",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extract Google Result URLs"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
